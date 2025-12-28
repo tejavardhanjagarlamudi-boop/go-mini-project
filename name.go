@@ -26,15 +26,13 @@ func main() {
 	log.Println("db connected successfully")
 
 	
-
-	// start HTTP server
+   createTable(db)
+	
 	http.HandleFunc("/hello", func(w http.ResponseWriter, r *http.Request) {
 		fmt.Fprint(w, "Hello MAN what's up")
 	})
 	log.Fatal(http.ListenAndServe(":8080", nil))
 }
-
-createTable(db) 
 
 
 func createTable(db *sql.DB) {
@@ -52,4 +50,5 @@ func createTable(db *sql.DB) {
 		return
 	}
 	log.Println("Table created successfully")
+
 }
